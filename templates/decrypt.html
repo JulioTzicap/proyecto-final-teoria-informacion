@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-5">
+
+    <h2 class="mb-4">
+        Descifrar Archivo
+    </h2>
+
+    <form action="/decrypt" method="POST" enctype="multipart/form-data">
+
+        <label class="form-label">
+            Archivo Cifrado
+        </label>
+
+        <input
+            type="file"
+            name="encrypted_file"
+            class="form-control mb-4"
+            required
+        >
+
+        <label class="form-label">
+            Llave RSA
+        </label>
+
+        <input
+            type="file"
+            name="key_file"
+            class="form-control mb-4"
+            required
+        >
+
+        <button class="btn btn-success">
+            Descifrar Archivo
+        </button>
+
+    </form>
+
+    <div class="mt-4">
+
+        <a href="/" class="btn btn-secondary">
+            Regresar al Menú Principal
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-5">
+
+    <h2 class="mb-4">
+        Cifrar Archivo
+    </h2>
+
+    <form action="/encrypt" method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="file"
+            class="form-control mb-4"
+            required
+        >
+
+        <button class="btn btn-primary">
+            Cifrar Archivo
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

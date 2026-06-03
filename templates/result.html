@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-5 text-center">
+
+    <h2 class="mb-4">
+        {{ message }}
+    </h2>
+
+    {% if hash_value %}
+
+    <h5>
+        Hash SHA-256 Original
+    </h5>
+
+    <div class="alert alert-secondary">
+        {{ hash_value }}
+    </div>
+
+    {% endif %}
+
+    {% if original_hash %}
+
+    <h5 class="mt-4">
+        Hash Original
+    </h5>
+
+    <div class="alert alert-secondary">
+        {{ original_hash }}
+    </div>
+
+    {% endif %}
+
+    {% if decrypted_hash %}
+
+    <h5>
+        Hash Descifrado
+    </h5>
+
+    <div class="alert alert-info">
+        {{ decrypted_hash }}
+    </div>
+
+    {% endif %}
+
+    {% if integrity == True %}
+
+    <div class="alert alert-success">
+
+        Integridad verificada.
+        El archivo no fue alterado.
+
+    </div>
+
+    {% endif %}
+
+    {% if integrity == False %}
+
+    <div class="alert alert-danger">
+
+        El archivo fue alterado.
+
+    </div>
+
+    {% endif %}
+
+    {% if encrypted_file %}
+
+    <a
+        href="/download/encrypted/{{ encrypted_file }}"
+        class="btn btn-primary mb-3"
+    >
+        Descargar Archivo Cifrado
+    </a>
+
+    <br>
+
+    <a
+        href="/download/key/{{ encrypted_key }}"
+        class="btn btn-warning"
+    >
+        Descargar Llave RSA
+    </a>
+
+    {% endif %}
+
+    {% if decrypted_file %}
+
+    <a
+        href="/download/decrypted/{{ decrypted_file }}"
+        class="btn btn-success"
+    >
+        Descargar Archivo Descifrado
+    </a>
+
+    {% endif %}
+
+    <div class="mt-4">
+
+        <a href="/" class="btn btn-secondary">
+            Regresar al Menú Principal
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
